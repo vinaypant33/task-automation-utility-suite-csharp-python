@@ -1,0 +1,13 @@
+[project]
+name = "autokit"
+version = "0.1.0"
+description = "Configurable file processing, CSV validation and report export tools"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["openpyxl"]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

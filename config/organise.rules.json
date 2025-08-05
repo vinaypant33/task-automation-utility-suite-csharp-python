@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "match": "orders_*.csv", "to": "orders/{name_date:%Y/%m}" },
+    { "match": "invoice_*.pdf", "to": "documents/invoices/{mtime:%Y-%m}" },
+    { "match": "delivery_note_*.pdf", "to": "documents/delivery-notes/{mtime:%Y-%m}" },
+    { "match": "*.jpg", "to": "documents/scans" },
+    { "match": "*.log", "to": "logs", "rename": "{mtime:%Y%m%d}_{name}" }
+  ],
+  "default": "unsorted"
+}

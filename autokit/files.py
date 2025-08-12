@@ -139,3 +139,40 @@ def _free_name(target: Path) -> Path:
         if not candidate.exists():
             return candidate
         n += 1
+
+
+def find_duplicates(folder: Path | str, recursive: bool = True) -> list[list[Path]]:
+    """Groups of files with identical content.
+
+    Files are grouped by size first (cheap), and only same-size files are
+    hashed, so a folder of mostly unique files costs one stat per file.
+    """
+    folder = Path(folder)
+    candidates = (folder.rglob("*") if recursive else folder.iterdir())
+    by_size: dict[int, list[Path]] = {}
+    for p in candidates:
+        if p.is_file():
+            by_size.setdefault(p.stat().st_size, []).append(p)
+
+    groups = []
+    for same_size in by_size.values():
+        if len(same_size) < 2:
+            continue
+        by_hash: dict[str, list[Path]] = {}
+        for p in same_size:
+            by_hash.setdefault(sha256(p), []).append(p)
+        groups.extend(sorted(g) for g in by_hash.values() if len(g) > 1)
+    return sorted(groups, key=lambda g: str(g[0]))
+
+
+def remove_duplicates(groups: list[list[Path]], dry_run: bool = True) -> list[Path]:
+    """Keep the oldest file of each group (ties: shortest path) and delete the rest."""
+    removed = []
+    for group in groups:
+        keep = min(group, key=lambda p: (p.stat().st_mtime, len(str(p)), str(p)))
+        for p in group:
+            if p != keep:
+                removed.append(p)
+                if not dry_run:
+                    p.unlink()
+    return removed

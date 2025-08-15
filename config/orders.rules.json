@@ -1,0 +1,13 @@
+{
+  "strict_columns": true,
+  "columns": {
+    "order_id":    { "required": true, "unique": true, "pattern": "O\\d{10}" },
+    "order_date":  { "required": true, "type": "date", "format": "%Y-%m-%d", "min": "2020-01-01" },
+    "customer_id": { "required": true, "in_file": { "path": "reference/customers.csv", "column": "customer_id" } },
+    "sku":         { "required": true, "in_file": { "path": "reference/catalogue.csv", "column": "sku" } },
+    "quantity":    { "required": true, "type": "int", "min": 1, "max": 500 },
+    "unit_price":  { "required": true, "type": "decimal", "min": 0.01, "max": 10000 },
+    "status":      { "required": true, "allowed": ["NEW", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"] },
+    "email":       { "required": false, "pattern": "[^@\\s]+@[^@\\s]+\\.[a-z]{2,}" }
+  }
+}

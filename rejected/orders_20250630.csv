@@ -1,0 +1,8 @@
+order_id,order_date,customer_id,sku,quantity,unit_price,status,email,errors
+O2506300004,2025-06-30,,SKU-0017,6,1894.78,PAID,c10116@example.org,customer_id: value is required
+O2506300082,2025-06-30,C10019,SKU-9597,6,1441.41,NEW,c10019@example.org,sku: not found in reference/catalogue.csv
+O2506300091,2025-06-30,C10049,SKU-0034,-1,1227.57,DELIVERED,c10049@mail.example.net,quantity: below minimum 1
+O2506300132,2025-06-30,,SKU-0025,3,342.99,PAID,c10061@mail.example.net,customer_id: value is required
+O2506300146,2025-06-30,C10040,SKU-0019,1,2409.25,PAID,c10040 at example.org,email: does not match the expected pattern
+O2506300149,2025-06-30,C10069,SKU-0007,9,72484.81,CANCELLED,c10069@example.com,unit_price: above maximum 10000
+O2506300173,2025-06-30,C10068,SKU-0011,-1,1298.84,CANCELLED,c10068@example.com,quantity: below minimum 1

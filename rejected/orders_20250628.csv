@@ -1,0 +1,7 @@
+order_id,order_date,customer_id,sku,quantity,unit_price,status,email,errors
+O2506280010,2025-06-28,C10027,SKU-0032,12,1102.22,DELIVERED,c10027@example.org,order_id: duplicate of orders_20250628.csv line 12
+O2506280045,2025-06-28,C10042,SKU-0004,1,1441.41,CANCELLED,c10042 at example.org,email: does not match the expected pattern
+O2506280050,2025-06-28,C10099,SKU-0037,2,60356.17,PAID,c10099@mail.example.net,unit_price: above maximum 10000
+O2506280060,2025-06-28,C10081,SKU-0033,5,169.92,CANCELLED,c10081 at example.org,email: does not match the expected pattern
+O2506280076,2025-06-28,C10090,SKU-0021,4,53563.39,NEW,c10090@mail.example.net,unit_price: above maximum 10000
+O2506280178,2025-06-28,C10085,SKU-0025,6,78721.33,SHIPPED,c10085@example.com,unit_price: above maximum 10000

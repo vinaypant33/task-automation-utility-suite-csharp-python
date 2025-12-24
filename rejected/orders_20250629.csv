@@ -1,0 +1,6 @@
+order_id,order_date,customer_id,sku,quantity,unit_price,status,email,errors
+O2506290057,2025-06-29,C10038,SKU-9459,1,1418.24,PAID,c10038@example.com,sku: not found in reference/catalogue.csv
+O2506290070,2025-06-29,C10055,SKU-0016,9,1167.84,SHIPPED,c10055 at example.com,email: does not match the expected pattern
+O2506290105,2025-06-29,C10031,SKU-0005,6,136.08,PAID,c10031 at example.com,email: does not match the expected pattern
+O2506290155,2025-06-29,C10088,SKU-0022,-3,2159.75,PAID,c10088@example.com,quantity: below minimum 1
+O2506290173,2025-06-29,C10042,SKU-9255,8,1441.41,PAID,c10042@mail.example.net,sku: not found in reference/catalogue.csv

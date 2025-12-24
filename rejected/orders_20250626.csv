@@ -1,0 +1,10 @@
+order_id,order_date,customer_id,sku,quantity,unit_price,status,email,errors
+O2506260010,2025-06-26,C10054,SKU-9914,2,2159.75,PAID,c10054@mail.example.net,sku: not found in reference/catalogue.csv
+O2506260021,2025-06-26,C10022,SKU-0025,-4,342.99,SHIPPED,c10022@example.com,quantity: below minimum 1
+O2506260043,2025-06-26,C10015,SKU-0006,2,73212.00,SHIPPED,c10015@example.org,unit_price: above maximum 10000
+O2506260069,2025-06-26,C10025,SKU-0030,4,54462.94,CANCELLED,c10025@example.com,unit_price: above maximum 10000
+O2506260077,2025-06-26,C10043,SKU-0031,8,2213.72,SHIPPED,c10043@mail.example.net,order_id: duplicate of orders_20250626.csv line 79
+O2506260124,26/06/2025,C10119,SKU-0019,1,2409.25,PAID,c10119@example.com,order_date: not a valid date (%Y-%m-%d)
+O2506260131,2025-06-26,C10028,SKU-0035,6,344.99,shipped,c10028@example.org,"status: not one of NEW, PAID, SHIPPED, DELIVERED, CANCELLED"
+O2506260132,26/06/2025,C10095,SKU-0020,4,1381.46,CANCELLED,c10095@example.com,order_date: not a valid date (%Y-%m-%d)
+O2506260158,2025-06-26,C10088,SKU-9155,8,1418.24,DELIVERED,c10088@mail.example.net,sku: not found in reference/catalogue.csv

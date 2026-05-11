@@ -1,0 +1,57 @@
+// Daily order intake: build the inbox, check it, report on it, file it away.
+// Run from the repository root:  taskrunner run jobs/daily-orders.json
+{
+  "name": "daily-orders",
+  "description": "Validate the day's order files, export reports, sort and fingerprint the inbox",
+  "maxParallel": 2,
+  "variables": {
+    "python": "python",
+    "work": "work",
+    "day": "${now:yyyyMMdd}"
+  },
+  "steps": [
+    {
+      "id": "cleanup-old-output",
+      "task": "cleanup",
+      "with": { "folder": "${work}/out", "olderThanDays": "14", "apply": "true" }
+    },
+    {
+      "id": "make-inbox",
+      "description": "Stand-in for the files that arrive overnight",
+      "run": "${python} -m autokit sample --out ${work}"
+    },
+    {
+      "id": "find-duplicates",
+      "run": "${python} -m autokit dupes --folder ${work}/inbox",
+      "dependsOn": ["make-inbox"]
+    },
+    {
+      "id": "validate-orders",
+      "run": "${python} -m autokit validate ${work}/inbox/orders_*.csv --rules config/orders.rules.json --base ${work} --good ${work}/valid --bad ${work}/rejected --report ${work}/out/validation-${day}.xlsx",
+      "dependsOn": ["make-inbox"],
+      "retries": 1
+    },
+    {
+      "id": "orders-report",
+      "run": "${python} -m autokit report ${work}/valid/*.csv --out ${work}/out/orders-${day}.xlsx",
+      "dependsOn": ["validate-orders"]
+    },
+    {
+      "id": "sort-inbox",
+      "run": "${python} -m autokit organise --source ${work}/inbox --dest ${work}/sorted --apply",
+      "dependsOn": ["validate-orders", "find-duplicates"]
+    },
+    {
+      "id": "fingerprint",
+      "task": "hash-manifest",
+      "with": { "folder": "${work}/sorted", "out": "${work}/out/manifest-${day}.csv" },
+      "dependsOn": ["sort-inbox"]
+    },
+    {
+      "id": "bundle-reports",
+      "task": "zip",
+      "with": { "folder": "${work}/out", "pattern": "*.xlsx", "out": "${work}/archive/reports-${day}.zip" },
+      "dependsOn": ["orders-report", "fingerprint"]
+    }
+  ]
+}

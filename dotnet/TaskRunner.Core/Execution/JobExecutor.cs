@@ -39,14 +39,16 @@ public sealed class JobExecutor
 
         while (pending.Count > 0 || running.Count > 0)
         {
-            // skip anything whose dependency failed (unless that step was allowed to fail)
-            foreach (var s in pending.Where(s => s.DependsOn.Any(d => results.TryGetValue(d, out var r) && Blocks(job, r))).ToList())
+            // Skip anything whose dependency failed (unless that step was allowed to fail).
+            // Repeat until nothing changes: skipping b must also skip c that depends on b,
+            // otherwise c looks "ready" below and runs.
+            while (pending.FirstOrDefault(s => s.DependsOn.Any(d => results.TryGetValue(d, out var r) && Blocks(job, r))) is { } skip)
             {
-                pending.Remove(s);
-                var blocked = s.DependsOn.First(d => results.TryGetValue(d, out var r) && Blocks(job, r));
+                pending.Remove(skip);
+                var blocked = skip.DependsOn.First(d => results.TryGetValue(d, out var r) && Blocks(job, r));
                 Finish(results, new StepResult
                 {
-                    StepId = s.Id, Status = StepStatus.Skipped, StartedAt = DateTime.Now,
+                    StepId = skip.Id, Status = StepStatus.Skipped, StartedAt = DateTime.Now,
                     Error = $"skipped because '{blocked}' did not succeed",
                 });
             }

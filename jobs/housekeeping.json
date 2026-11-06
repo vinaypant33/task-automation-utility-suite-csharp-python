@@ -1,0 +1,35 @@
+// Weekly housekeeping after daily-orders: prove nothing in the sorted folders
+// changed since it was fingerprinted, archive old files, re-fingerprint what is
+// left so the next check compares against the archived state, and clear rejects.
+{
+  "name": "housekeeping",
+  "maxParallel": 2,
+  "variables": {
+    "python": "python",
+    "work": "work",
+    "day": "${now:yyyyMMdd}"
+  },
+  "steps": [
+    {
+      "id": "verify-sorted",
+      "task": "verify-manifest",
+      "with": { "folder": "${work}/sorted", "manifest": "${work}/out/manifest-${day}.csv" }
+    },
+    {
+      "id": "archive-old-files",
+      "run": "${python} -m autokit archive --folder ${work}/sorted --zip ${work}/archive/sorted-before-${day}.zip --days 30 --apply",
+      "dependsOn": ["verify-sorted"]
+    },
+    {
+      "id": "refingerprint",
+      "task": "hash-manifest",
+      "with": { "folder": "${work}/sorted", "out": "${work}/out/manifest-${day}.csv" },
+      "dependsOn": ["archive-old-files"]
+    },
+    {
+      "id": "clear-old-rejects",
+      "task": "cleanup",
+      "with": { "folder": "${work}/rejected", "olderThanDays": "7", "apply": "true" }
+    }
+  ]
+}
